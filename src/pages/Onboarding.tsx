@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { APP_NAME, APP_TAGLINE } from '@/data/constants'
 import { useAppStore } from '@/store/useAppStore'
 import { useAuthStore } from '@/store/useAuthStore'
+import { TopNav } from '@/components/TopNav'
 import { Card } from '@/components/Card'
 
 export function Onboarding() {
   const authUser = useAuthStore((s) => s.user)
+  const darkMode = useAppStore((s) => s.darkMode)
   const [name, setName] = useState(authUser?.username ?? '')
   const [why, setWhy] = useState('')
   const completeOnboarding = useAppStore((s) => s.completeOnboarding)
@@ -20,12 +23,15 @@ export function Onboarding() {
   }
 
   return (
-    <div className="min-h-screen bg-ivory dark:bg-slate-900 flex items-center justify-center px-4">
+    <div className={darkMode ? 'dark min-h-screen bg-slate-900' : 'min-h-screen bg-ivory'}>
+      <TopNav variant="authenticated" />
+      <div className="flex items-center justify-center px-4 py-8 min-h-[calc(100vh-120px)]">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-md w-full">
         <div className="text-center mb-8">
           <div className="text-5xl mb-4">🌿</div>
-          <h1 className="font-serif text-3xl font-semibold text-slate-soft dark:text-ivory mb-2">You carry everyone.</h1>
-          <p className="font-serif text-xl text-rose-deep dark:text-rose italic">This is for you.</p>
+          <h1 className="font-serif text-3xl font-semibold text-slate-soft dark:text-ivory mb-2">{APP_NAME}</h1>
+          <p className="font-serif text-xl text-rose-deep dark:text-rose italic mb-1">{APP_TAGLINE}</p>
+          <p className="text-sm text-slate-muted">Your space after the unit.</p>
         </div>
         <Card>
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -42,6 +48,7 @@ export function Onboarding() {
           </form>
         </Card>
       </motion.div>
+      </div>
     </div>
   )
 }

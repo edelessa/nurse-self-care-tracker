@@ -1,5 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import { useAppStore } from '@/store/useAppStore'
+import { APP_NAME } from '@/data/constants'
 import { Card } from '@/components/Card'
 
 export function SummaryPage() {
@@ -9,11 +10,12 @@ export function SummaryPage() {
   const handleExport = async () => {
     const { jsPDF } = await import('jspdf')
     const doc = new jsPDF()
-    doc.text('Your Month in Review', 20, 20)
-    doc.text(`Check-ins: ${checkIns.length}`, 20, 35)
-    doc.text(`Gratitude entries: ${gratitudeEntries.length}`, 20, 42)
-    doc.text(`Current streak: ${streak} days`, 20, 56)
-    doc.save('nurse-self-care-summary.pdf')
+    doc.text(APP_NAME, 20, 20)
+    doc.text('Your Month in Review', 20, 28)
+    doc.text(`Check-ins: ${checkIns.length}`, 20, 42)
+    doc.text(`Gratitude entries: ${gratitudeEntries.length}`, 20, 49)
+    doc.text(`Current streak: ${streak} days`, 20, 63)
+    doc.save('after-the-shift-summary.pdf')
   }
 
   return (

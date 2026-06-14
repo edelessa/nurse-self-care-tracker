@@ -19,7 +19,7 @@ function getTransporter() {
 }
 
 export async function sendMail({ to, subject, text, html }) {
-  const from = process.env.EMAIL_FROM || 'Nurse Self-Care <noreply@localhost>'
+  const from = process.env.EMAIL_FROM || 'After the Shift <noreply@localhost>'
   const info = await getTransporter().sendMail({ from, to, subject, text, html })
   if (!process.env.SMTP_HOST) {
     console.log('\n--- Email (dev mode) ---\n' + text + '\n---\n')
@@ -28,9 +28,9 @@ export async function sendMail({ to, subject, text, html }) {
 }
 
 export function registrationEmail({ username, email, password, appUrl }) {
-  const subject = 'Welcome to Nurse Self-Care — your login details'
+  const subject = 'Welcome to After the Shift — your login details'
   const text = [
-    'Welcome to Nurse Self-Care.',
+    'Welcome to After the Shift.',
     '',
     'Your account has been created. Here are your login details:',
     '',
@@ -46,14 +46,29 @@ export function registrationEmail({ username, email, password, appUrl }) {
 }
 
 export function loginEmail({ username, email, appUrl }) {
-  const subject = 'Nurse Self-Care — sign-in notification'
+  const subject = 'After the Shift — sign-in notification'
   const text = [
     `Hi ${username},`,
     '',
-    'You just signed in to Nurse Self-Care.',
+    'You just signed in to After the Shift.',
     '',
     `Account email: ${email}`,
     `App: ${appUrl}`,
+  ].join('\n')
+  return { subject, text, html: text.replace(/\n/g, '<br>') }
+}
+
+export function passwordResetEmail({ username, resetUrl, expiresHours }) {
+  const subject = 'After the Shift — reset your password'
+  const text = [
+    `Hi ${username},`,
+    '',
+    'We received a request to reset your password.',
+    '',
+    `Reset your password (link expires in ${expiresHours} hour${expiresHours === 1 ? '' : 's'}):`,
+    resetUrl,
+    '',
+    'If you did not request this, you can ignore this email.',
   ].join('\n')
   return { subject, text, html: text.replace(/\n/g, '<br>') }
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAppStore } from '@/store/useAppStore'
 import { Card } from '@/components/Card'
+import { YourWhyCard } from '@/components/YourWhyCard'
 
 const quickActions = [
   { path: '/check-in', label: 'Shift Check-In', desc: '60 seconds — how are you walking in?', icon: '🌅' },
@@ -20,6 +21,9 @@ export function HomePage() {
         <h2 className="heading-serif">{profile.name ? `Welcome back, ${profile.name}` : 'Welcome back'}</h2>
         <p className="text-slate-muted mt-1">How are you, really?</p>
       </motion.div>
+
+      <YourWhyCard />
+
       {streak > 0 && (
         <Card className="bg-sage-muted/20 border-sage/30">
           <p className="text-sm">You've checked in <strong>{streak} day{streak !== 1 ? 's' : ''}</strong> in a row. That's care for yourself.</p>

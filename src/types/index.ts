@@ -29,6 +29,13 @@ export interface GratitudeEntry {
   content: string
 }
 
+/** A small bright moment saved for hard days */
+export interface JoyMoment {
+  id: string
+  date: string
+  content: string
+}
+
 export interface SleepLog {
   id: string
   date: string
@@ -49,6 +56,7 @@ export interface AppState {
   checkIns: ShiftCheckIn[]
   burnoutPulses: BurnoutPulse[]
   gratitudeEntries: GratitudeEntry[]
+  joyMoments: JoyMoment[]
   sleepLogs: SleepLog[]
   streak: number
   lastCheckInDate: string | null

@@ -73,3 +73,5 @@ export const useAuthStore = create<AuthState>()(
 )
 
 export const useIsAuthenticated = () => useAuthStore((s) => !!s.token && !!s.user)
+
+export const useIsAdmin = () => useAuthStore((s) => !!s.user?.is_admin)

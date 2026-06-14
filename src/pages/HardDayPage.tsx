@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAppStore } from '@/store/useAppStore'
 import { HARD_DAY_MESSAGE, GROUNDING_STEPS } from '@/data/constants'
 import { Card } from '@/components/Card'
+import { YourWhyCard } from '@/components/YourWhyCard'
 
 export function HardDayPage() {
-  const profile = useAppStore((s) => s.profile)
   const [activated, setActivated] = useState(false)
   const [step, setStep] = useState(0)
   const [vent, setVent] = useState('')
@@ -19,7 +18,7 @@ export function HardDayPage() {
         <AnimatePresence>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
             <Card className="border-rose/30"><p className="font-serif text-lg leading-relaxed">{HARD_DAY_MESSAGE}</p></Card>
-            {profile.why && <Card className="bg-sage-muted/20"><p className="text-xs uppercase tracking-wide text-sage-deep mb-2">Your why</p><p className="font-serif italic">{profile.why}</p></Card>}
+            <YourWhyCard />
             <Card>
               <p className="font-medium mb-3">3-minute grounding</p>
               <p className="text-lg mb-4">{GROUNDING_STEPS[step]}</p>

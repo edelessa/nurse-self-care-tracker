@@ -6,6 +6,7 @@ import type {
   BurnoutWeather,
   CheckInType,
   GratitudeEntry,
+  JoyMoment,
   ShiftCheckIn,
   SleepLog,
   UserProfile,
@@ -13,9 +14,12 @@ import type {
 
 interface AppActions {
   completeOnboarding: (profile: Pick<UserProfile, 'name' | 'why'>) => void
+  updateProfile: (updates: Partial<Pick<UserProfile, 'name' | 'why'>>) => void
   addCheckIn: (data: Omit<ShiftCheckIn, 'id' | 'timestamp'>) => void
   addBurnoutPulse: (answers: number[]) => void
   addGratitudeEntry: (entry: Omit<GratitudeEntry, 'id' | 'date'>) => void
+  addJoyMoment: (content: string) => void
+  removeJoyMoment: (id: string) => void
   addSleepLog: (log: Omit<SleepLog, 'id' | 'date'>) => void
   toggleDarkMode: () => void
 }
@@ -51,6 +55,7 @@ export const useAppStore = create<AppState & AppActions>()(
       checkIns: [],
       burnoutPulses: [],
       gratitudeEntries: [],
+      joyMoments: [],
       sleepLogs: [],
       streak: 0,
       lastCheckInDate: null,
@@ -59,6 +64,11 @@ export const useAppStore = create<AppState & AppActions>()(
       completeOnboarding: (profile) =>
         set((state) => ({
           profile: { ...state.profile, ...profile, onboardingComplete: true },
+        })),
+
+      updateProfile: (updates) =>
+        set((state) => ({
+          profile: { ...state.profile, ...updates },
         })),
 
       addCheckIn: (data) => {
@@ -105,6 +115,22 @@ export const useAppStore = create<AppState & AppActions>()(
           gratitudeEntries: [full, ...state.gratitudeEntries],
         }))
       },
+
+      addJoyMoment: (content) => {
+        const moment: JoyMoment = {
+          id: crypto.randomUUID(),
+          date: today(),
+          content: content.trim(),
+        }
+        set((state) => ({
+          joyMoments: [moment, ...state.joyMoments],
+        }))
+      },
+
+      removeJoyMoment: (id) =>
+        set((state) => ({
+          joyMoments: state.joyMoments.filter((m) => m.id !== id),
+        })),
 
       addSleepLog: (log) => {
         const full: SleepLog = {

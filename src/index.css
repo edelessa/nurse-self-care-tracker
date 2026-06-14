@@ -47,4 +47,32 @@
   .dark .heading-serif {
     @apply text-ivory;
   }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .hero-quote {
+    @apply font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-soft dark:text-ivory leading-snug;
+    display: inline;
+    quotes: '\201C' '\201D';
+  }
+
+  .hero-quote::before {
+    content: open-quote;
+    @apply text-rose/60 dark:text-rose-muted font-serif;
+    font-size: 1.35em;
+    line-height: 0.85;
+    vertical-align: -0.05em;
+    margin-right: 0.12em;
+  }
+
+  .hero-quote::after {
+    content: close-quote;
+    @apply text-rose/60 dark:text-rose-muted font-serif;
+    font-size: 1.35em;
+    line-height: 0.85;
+    vertical-align: -0.05em;
+    margin-left: 0.08em;
+  }
 }
